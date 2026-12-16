@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LabPitch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2320201f'/%3E%3Cg transform='translate(14.4 14.4) scale(.1195)'%3E%3Cg transform='translate(-155 -76)'%3E%3Crect x='155' y='76' width='58' height='295' rx='29' fill='%23a28245'/%3E%3Crect x='233' y='102' width='58' height='190' rx='29' fill='%234e4e44'/%3E%3Crect x='311' y='123' width='58' height='169' rx='29' fill='%234e4e44'/%3E%3Ccircle cx='261.5' cy='342' r='28.5' fill='%23a28245'/%3E%3Ccircle cx='418.5' cy='263' r='29' fill='%234e4e44'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171716">
+  <script type="module" crossorigin src="./assets/index-xsbxjldS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QCvowkpo.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><svg class="mark" viewBox="155 76 293 295" aria-hidden="true"><rect x="155" y="76" width="58" height="295" rx="29" fill="#a28245"/><rect x="233" y="102" width="58" height="190" rx="29" fill="#4e4e44"/><rect x="311" y="123" width="58" height="169" rx="29" fill="#4e4e44"/><circle cx="261.5" cy="342" r="28.5" fill="#a28245"/><circle cx="418.5" cy="263" r="29" fill="#4e4e44"/></svg><div><h1 class="wm"><span>Lab</span>Pitch</h1><div class="by">by <b>LabNoise</b> Music</div></div><label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langc">ES</span><select id="lang" data-i18n-aria="lang" aria-label="Idioma"></select></label></header>
+  <p class="lead" data-i18n="lead">Afina, practica con el metrónomo y, cuando quieras, haz un diagnóstico de afinación por compás.</p>
+
+  <section id="setup">
+    <div class="card blk" id="metro">
+      <div class="bh"><h2 data-i18n="metronome">Metrónomo</h2><button class="tgl" id="metB" data-i18n="start" aria-pressed="false">Iniciar</button></div>
+      <div class="set2">
+        <div class="f">
+          <span class="lab" data-i18n="tempo">Tempo</span>
+          <div class="step"><button class="rb" id="tm" data-i18n-aria="tempoDown" aria-label="Bajar tempo">−</button><input id="tempo" type="number" inputmode="numeric" min="20" max="600" value="80" data-i18n-aria="tempoAria" aria-label="Tempo en pulsos por minuto"><button class="rb" id="tp" data-i18n-aria="tempoUp" aria-label="Subir tempo">+</button></div>
+          <span class="lab" id="tunit" style="margin-top:4px">pulsos por minuto</span>
+        </div>
+        <div class="f">
+          <span class="lab" data-i18n="meter">Compás</span>
+          <div class="meter"><select id="num" data-i18n-aria="numerator" aria-label="Numerador"></select><span>/</span><select id="den" data-i18n-aria="denominator" aria-label="Denominador"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option></select></div>
+        </div>
+      </div>
+      <span class="lab" style="margin-top:16px"><span data-i18n="accents">Acentos</span> <span class="hint" data-i18n="accentsHint">toca un pulso para cambiarlo</span></span>
+      <div class="accents" id="accents"></div>
+    </div>
+
+    <div class="card blk" id="tuner">
+      <div class="bh"><h2 data-i18n="tuner">Afinador</h2><button class="tgl" id="tunB" data-i18n="on" aria-pressed="false">Activar</button></div>
+      <div class="tun" aria-live="polite">
+        <div class="note small" id="tn">–</div>
+        <div class="cents" id="tc">&nbsp;</div>
+        <div class="gauge"><div class="tr"></div><div class="ok" id="tokz"></div><div class="mid"></div><div class="nd" id="tnd"></div><span class="lo" data-i18n="low50">−50 bajo</span><span class="hi" data-i18n="high50">alto +50</span></div>
+        <div class="hz" id="thz">&nbsp;</div>
+      </div>
+      <div class="tset">
+        <div class="f"><label for="tr" data-i18n="instrKey">Tono del instrumento</label><select id="tr"></select></div>
+        <div class="f"><label for="a4" data-i18n="refA">La de referencia</label><select id="a4"><option>438</option><option>440</option><option>441</option><option>442</option><option>443</option></select></div>
+      </div>
+      <p class="trn" id="trn" hidden></p>
+    </div>
+
+    <div class="card blk" id="diag">
+      <h2 data-i18n="diag">Diagnóstico</h2>
+      <p class="lead" style="margin-bottom:14px" data-i18n="diagLead">Toca con el metrónomo. Al terminar verás qué notas se han desafinado, en qué compás y en qué tiempo.</p>
+      <div class="f">
+        <label for="thr" data-i18n="warnFrom">Avisar a partir de</label>
+        <div class="big"><span id="thrv">10</span> <span style="font-size:20px" data-i18n="cents">cents</span></div>
+        <input id="thr" type="range" min="3" max="50" step="1" value="10">
+      </div>
+      <details class="adv">
+        <summary data-i18n="more">Más ajustes</summary>
+        <div class="advg">
+          <div class="f"><label for="cin" data-i18n="countIn">Compases de entrada</label><select id="cin"><option value="0" data-i18n="none">Ninguno</option><option value="1">1</option><option value="2">2</option></select></div>
+          <div class="f"><label for="clk" data-i18n="clickDuring">Metrónomo durante el diagnóstico</label><select id="clk"><option value="s" data-i18n="withSound">Con sonido</option><option value="v" data-i18n="visualOnly">Solo visual</option></select></div>
+          <div class="f"><label for="oct" data-i18n="octave">Octava de escritura</label><select id="oct"><option value="0" data-i18n="oct0">Como suena</option><option value="1" data-i18n="oct1">Una octava por encima (saxo tenor, guitarra, contrabajo)</option><option value="-1" data-i18n="octM1">Una octava por debajo (flautín)</option></select></div>
+          <div class="f"><label for="acc" data-i18n="accidentals">Alteraciones</label><select id="acc"><option value="s" data-i18n="sharps">Sostenidos (C#)</option><option value="b" data-i18n="flats">Bemoles (D♭)</option></select></div>
+          <div class="f"><label for="nam" data-i18n="noteNames">Nombres de nota</label><select id="nam"><option value="en">C D E (A4 = 440)</option><option value="es" data-i18n="solfege">Do Re Mi (La3 = 440)</option></select></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <div class="go" id="go">
+    <button class="start" id="startB" data-i18n="startDiag">Empezar diagnóstico</button>
+    <div class="alt">
+      <button class="lnk" id="upB" data-i18n="upload">Analizar una grabación</button>
+      <button class="lnk" id="demoB" data-i18n="example">Ver un ejemplo</button>
+      <input type="file" id="file" accept="audio/*" hidden>
+    </div>
+    <div class="free" id="free" hidden><span id="freet"></span> · <button class="tx" id="proL" data-i18n="proUnlock">Desbloquear Pro</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <section id="live" class="card" aria-live="polite">
+    <div id="ci" class="countin" hidden></div>
+    <div class="pos" id="pos"><span data-i18n="bar">Compás</span> <b id="pb">1</b> · <span data-i18n="beat">tiempo</span> <b id="pt">1</b></div>
+    <div class="lights" id="lights"></div>
+    <div class="note" id="ln">–</div>
+    <div class="cents" id="lc">&nbsp;</div>
+    <div class="gauge"><div class="tr"></div><div class="ok" id="okz"></div><div class="mid"></div><div class="nd" id="nd"></div><span class="lo" data-i18n="low50">−50 bajo</span><span class="hi" data-i18n="high50">alto +50</span></div>
+    <div class="timer" id="tmr">0:00</div>
+    <button class="stop" id="stopB" data-i18n="finish">Terminar y ver informe</button>
+  </section>
+
+  <div class="busy" id="busy" data-i18n="analysing">Analizando lo que has tocado…</div>
+
+  <section id="rep">
+    <h2 id="rh" data-i18n="report">Informe</h2>
+    <div class="lab" id="rmeta"></div>
+    <div class="sum" id="sum"></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i style="background:color-mix(in srgb,var(--red) 30%,var(--card));border-color:var(--red)"></i><span data-i18n="legWarn">Con avisos</span></span><span><i></i><span data-i18n="legOk">Todo dentro del margen</span></span><span><i style="background:repeating-linear-gradient(45deg,var(--card) 0 3px,var(--soft) 3px 6px)"></i><span data-i18n="legUnr">Solo notas poco fiables</span></span></div>
+    <div class="tools">
+      <label class="tg"><input type="checkbox" id="showAll"> <span data-i18n="showAll">Mostrar también las notas afinadas</span></label>
+      <button class="pb" id="copyB" data-i18n="copy">Copiar informe</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="tend" id="tend"></div>
+    <div class="go"><button class="start" id="againB" data-i18n="again">Otro diagnóstico</button></div>
+    <p class="foot" data-i18n="foot">Funciona con instrumentos de una sola voz. Con notas muy rápidas, graves, ligadas o con mucha reverberación la medida es menos segura: esas notas salen como «poco fiable» en vez de inventar un número. El vibrato se promedia. Mejor con auriculares para que el clic no entre en el micrófono.</p>
+  </section>
+  <textarea class="cp" id="cp" aria-hidden="true" tabindex="-1"></textarea>
+  <p class="legal"><a id="privA" target="_blank" rel="noopener" data-i18n="privacy">Privacidad</a></p>
+</div>
+
+<dialog id="pay" class="pay" aria-labelledby="payh">
+  <h2 id="payh" class="wm"><span>Lab</span>Pitch <b>Pro</b></h2>
+  <p class="lead" data-i18n="proLead">Desbloquea el diagnóstico de afinación para siempre, con un único pago.</p>
+  <ul>
+    <li data-i18n="proF1">Diagnósticos sin límite tocando con el metrónomo</li>
+    <li data-i18n="proF2">Analiza grabaciones que ya tengas</li>
+    <li data-i18n="proF3">Informe por compás y tiempo, y escucha cada nota</li>
+    <li data-i18n="proF4">Tendencias por nota y copia del informe</li>
+  </ul>
+  <p class="note" data-i18n="proNote">Sin suscripción. El afinador y el metrónomo siguen siendo gratis.</p>
+  <button class="start" id="buyB" data-i18n="proBuyNoPrice">Desbloquear</button>
+  <div class="msg" id="paymsg" role="status"></div>
+  <div class="alt">
+    <button class="lnk" id="restB" data-i18n="proRestore">Restaurar compra</button>
+    <button class="lnk" id="laterB" data-i18n="proLater">Ahora no</button>
+  </div>
+  <p class="legal"><a id="privB" target="_blank" rel="noopener" data-i18n="privacy">Privacidad</a></p>
+</dialog>
+
+</body>
+</html>
