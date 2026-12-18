@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LabPitch</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2320201f'/%3E%3Cg transform='translate(14.4 14.4) scale(.1195)'%3E%3Cg transform='translate(-155 -76)'%3E%3Crect x='155' y='76' width='58' height='295' rx='29' fill='%23a28245'/%3E%3Crect x='233' y='102' width='58' height='190' rx='29' fill='%234e4e44'/%3E%3Crect x='311' y='123' width='58' height='169' rx='29' fill='%234e4e44'/%3E%3Ccircle cx='261.5' cy='342' r='28.5' fill='%23a28245'/%3E%3Ccircle cx='418.5' cy='263' r='29' fill='%234e4e44'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#171716">
-  <script type="module" crossorigin src="./assets/index-DCuO1a4P.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B0FGVH8f.css">
+  <script type="module" crossorigin src="./assets/index-Dk-6tZs7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B5P7daP2.css">
 </head>
 <body>
 <div class="wrap">
@@ -54,14 +54,18 @@
       <h2 data-i18n="diag">Diagnóstico</h2>
       <p class="lead" style="margin-bottom:14px" data-i18n="diagLead">Toca con el metrónomo. Al terminar verás qué notas se han desafinado, en qué compás y en qué tiempo.</p>
       <div class="f">
+        <span class="lab" id="clkL" data-i18n="clickDuring">Metrónomo</span>
+        <div class="seg" id="clk" role="radiogroup" aria-labelledby="clkL">
+          <button type="button" role="radio" data-v="s" data-i18n="metroYes">Con metrónomo</button>
+          <button type="button" role="radio" data-v="n" data-i18n="metroNo">Sin metrónomo</button>
+        </div>
+        <p class="cref" id="clkN" data-i18n="countInAlways">El compás de entrada suena siempre.</p>
+      </div>
+      <div class="f" style="margin-top:14px">
         <label for="thr" data-i18n="warnFrom">Avisar a partir de</label>
         <div class="big"><span id="thrv">10</span> <span style="font-size:20px" data-i18n="cents">cents</span></div>
         <input id="thr" type="range" min="3" max="50" step="1" value="10">
         <p class="cref" data-i18n="centsRef">100 cents = 1 semitono · 50 cents = ¼ de tono</p>
-      </div>
-      <div class="f" style="margin-top:14px">
-        <label for="clk" data-i18n="clickDuring">Metrónomo durante el diagnóstico</label>
-        <select id="clk"><option value="s" data-i18n="metroYes">Sí</option><option value="n" data-i18n="metroNo">No, solo el compás de entrada</option></select>
       </div>
       <details class="adv">
         <summary data-i18n="more">Más ajustes</summary>
