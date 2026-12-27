@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabEars · Support</title><style>:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#171716;color:#efeee8;font:16px/1.6 Montserrat,system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.wm{margin:0 0 4px;font-size:28px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}.wm span{color:#c6a466}
+.by{color:#aeaea4;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+nav a{color:#aeaea4;border:1px solid #3a3a35;border-radius:18px;padding:4px 14px;text-decoration:none;font-size:14px}
+nav a[aria-current=true]{color:#161615;background:#a28245;border-color:#a28245}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 6px;color:#c6a466}
+.upd{color:#aeaea4;font-size:14px;margin:0 0 18px}
+.sum{background:#20201f;border:1px solid #3a3a35;border-radius:14px;padding:14px 18px}
+a{color:#c6a466}
+.js section[lang]{display:none}.js section[lang].on{display:block}
+section+section{margin-top:56px}</style></head>
+<body><main>
+<div class="wm"><span>Lab</span>Ears</div><div class="by">by LabNoise Music</div>
+<nav><a href="#es" lang="es">Español</a><a href="#en" lang="en">English</a></nav>
+<section lang="es" id="es"><h1>Soporte de LabEars</h1>
+<p>Control parental que fija un volumen máximo para cada app, de LabNoise Music.</p>
+<p class="sum">Escríbenos a <a href="mailto:labnoisemusic@gmail.com">labnoisemusic@gmail.com</a> y te responderemos lo antes posible.</p>
+<h2>El límite no se aplica</h2>
+<p>Abre LabEars, entra en Ajustes y completa todos los pasos. En algunos móviles también hay que permitir la actividad en segundo plano y el inicio automático en la ficha de la app.</p>
+<h2>He olvidado el PIN</h2>
+<p>No se puede recuperar. Desinstala la app y vuelve a instalarla. Si la protección de ajustes te lo impide, inicia el dispositivo en modo seguro para desinstalarla.</p>
+<h2>Quiero desinstalarla</h2>
+<p>Entra con el PIN, abre Ajustes, desactiva «Proteger los ajustes» y desinstálala como cualquier otra app.</p>
+<p><a href="privacy.html?lang=es">Política de privacidad</a> · <a href="terms.html?lang=es">Términos y condiciones</a></p></section>
+<section lang="en" id="en"><h1>LabEars Support</h1>
+<p>Parental control that sets a maximum volume for each app, by LabNoise Music. The app is currently in Spanish.</p>
+<p class="sum">Email us at <a href="mailto:labnoisemusic@gmail.com">labnoisemusic@gmail.com</a> and we’ll get back to you as soon as we can.</p>
+<h2>The limit isn’t applied</h2>
+<p>Open LabEars, go to Settings (“Ajustes”) and complete all the steps. On some phones you also need to allow background activity and auto-start in the app’s system page.</p>
+<h2>I forgot the PIN</h2>
+<p>It cannot be recovered. Uninstall the app and install it again. If settings protection prevents this, start the device in safe mode to uninstall it.</p>
+<h2>I want to uninstall it</h2>
+<p>Enter with the PIN, open Settings (“Ajustes”), turn off “Proteger los ajustes” and uninstall it like any other app.</p>
+<p><a href="privacy.html?lang=en">Privacy policy</a> · <a href="terms.html?lang=en">Terms and conditions</a></p></section>
+</main><script>document.documentElement.classList.add('js');
+const L=['es', 'en'], q=new URLSearchParams(location.search).get('lang'), nav=(navigator.languages||[navigator.language]).map(x=>String(x).slice(0,2));
+const pick=l=>{document.querySelectorAll('section[lang]').forEach(s=>s.classList.toggle('on',s.lang===l));document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+l));document.documentElement.lang=l;};
+const first=[q,location.hash.slice(1),...nav].find(l=>L.includes(l))||'en';pick(first);
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();pick(a.hash.slice(1));history.replaceState(null,'','?lang='+a.hash.slice(1));});</script></body></html>
